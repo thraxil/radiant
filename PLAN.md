@@ -241,6 +241,9 @@ and each can also be passed as a CLI flag.
     (for S3-compatible stores; `http://` allowed; path-style requests), plus the standard
     `AWS_*` credential variables. `RADIANT_BACKEND_TIMEOUT_SECS` (30) is the per-request timeout.
     Objects get a `Content-Type`, so the bucket can be browsed directly.
+    `RADIANT_S3_ENDPOINT` overrides `AWS_ENDPOINT_URL_S3`. For virtual-hosted requests (needed
+    by new Tigris buckets) set `AWS_VIRTUAL_HOSTED_STYLE_REQUEST=true` and put the bucket in
+    the endpoint host, as `fly.toml` does.
   - cask: `RADIANT_CASK_URL`, one node URL or a comma-separated list. Requests rotate across
     the nodes and fail over on connection errors, timeouts, 5xx, bad responses or corrupt
     data. `RADIANT_BACKEND_TIMEOUT_SECS` is the per-request timeout.
