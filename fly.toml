@@ -1,0 +1,65 @@
+# Production deployment on Fly.io: one machine, catalog on a volume, images in Tigris.
+#
+# Deploy a release image (bump the tag, or pass --image ghcr.io/thraxil/radiant:rN):
+#   fly deploy
+#
+# Secrets (set with `fly secrets set`, not here):
+#   AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY  Tigris credentials, from `fly storage create`
+#   RADIANT_UPLOAD_KEY                        upload secret
+# `fly storage create` also set AWS_ENDPOINT_URL_S3, AWS_REGION and BUCKET_NAME. Radiant
+# doesn't need them: the RADIANT_S3_* settings below override them.
+
+app = "thraxil-radiant"
+primary_region = "lhr"
+kill_signal = "SIGTERM"
+# Longer than RADIANT_SHUTDOWN_DRAIN_SECS (10), so in-progress renders get stored.
+kill_timeout = 30
+swap_size_mb = 512
+
+[build]
+  image = "ghcr.io/thraxil/radiant:r6"
+
+[env]
+  RADIANT_BACKEND = "s3"
+  RADIANT_S3_BUCKET = "thraxil-radiant"
+  # New Tigris buckets reject path-style requests, so use virtual-hosted URLs. object_store
+  # then expects the bucket name in the endpoint.
+  RADIANT_S3_ENDPOINT = "https://thraxil-radiant.fly.storage.tigris.dev"
+  AWS_VIRTUAL_HOSTED_STYLE_REQUEST = "true"
+  RADIANT_S3_REGION = "auto"
+  # Bounds peak memory: a 100MP decode alone is ~400MB.
+  RADIANT_SCALE_CONCURRENCY = "2"
+
+# The SQLite catalog. It's a rebuildable cache, but keeping it across deploys avoids
+# re-rendering every variant that is already in the bucket.
+[mounts]
+  source = "radiant_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 100
+    hard_limit = 200
+
+  # /readyz checks the bucket and the DB, so a bad config fails the deploy.
+  [[http_service.checks]]
+    method = "GET"
+    path = "/readyz"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "10s"
+
+[metrics]
+  port = 8080
+  path = "/metrics"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2gb"

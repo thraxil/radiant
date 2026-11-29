@@ -6,7 +6,7 @@ use std::time::Duration;
 
 use async_trait::async_trait;
 use bytes::Bytes;
-use object_store::aws::AmazonS3Builder;
+use object_store::aws::{AmazonS3Builder, AmazonS3ConfigKey};
 use object_store::path::Path;
 use object_store::{
     Attribute, Attributes, ClientOptions, ObjectStore, ObjectStoreExt, PutOptions, PutPayload,
@@ -64,7 +64,10 @@ impl ObjectBlobStore {
             b = b.with_region(region);
         }
         if let Some(endpoint) = &cfg.endpoint {
+            // `AWS_ENDPOINT_URL_S3` (which `fly storage create` sets) beats `with_endpoint`, so
+            // set that key too, or the explicit endpoint would be silently ignored.
             b = b
+                .with_config(AmazonS3ConfigKey::S3Endpoint, endpoint)
                 .with_endpoint(endpoint)
                 .with_allow_http(endpoint.starts_with("http://"));
         }

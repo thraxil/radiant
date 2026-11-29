@@ -33,4 +33,7 @@ s3 -X PUT "$endpoint/radiant-test" >/dev/null
 
 export RADIANT_TEST_S3_BUCKET=radiant-test RADIANT_TEST_S3_ENDPOINT="$endpoint"
 export AWS_ACCESS_KEY_ID=$access AWS_SECRET_ACCESS_KEY=$secret
+# object_store prefers this over an explicit endpoint; radiant must not. A dead address makes
+# the tests fail if it leaks through (e.g. `fly storage create` sets it to the path-style URL).
+export AWS_ENDPOINT_URL_S3=http://127.0.0.1:1
 cargo test --locked "$@" s3
