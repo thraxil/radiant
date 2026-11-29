@@ -1,7 +1,8 @@
 # Production deployment on Fly.io: one machine, catalog on a volume, images in Tigris.
 #
-# Deploy a release image (bump the tag, or pass --image ghcr.io/thraxil/radiant:rN):
-#   fly deploy
+# Deploy a release image by tag (see the GitHub releases for each tag's digest):
+#   fly deploy --image ghcr.io/thraxil/radiant:rN
+# Always pass --image. Without it, fly builds the local checkout from the Dockerfile.
 #
 # Secrets (set with `fly secrets set`, not here):
 #   AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY  Tigris credentials, from `fly storage create`
@@ -15,9 +16,6 @@ kill_signal = "SIGTERM"
 # Longer than RADIANT_SHUTDOWN_DRAIN_SECS (10), so in-progress renders get stored.
 kill_timeout = 30
 swap_size_mb = 512
-
-[build]
-  image = "ghcr.io/thraxil/radiant:r6"
 
 [env]
   RADIANT_BACKEND = "s3"
