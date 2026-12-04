@@ -2,7 +2,7 @@
 
 # Base images are pinned to an exact version and its multi-arch index digest. Dependabot
 # (docker ecosystem) bumps both the tag and the digest.
-FROM rust:1.100.0-slim-trixie@sha256:3b199fd6db7d709274df56565b8f4003f9e30d7bfcff9d53148c86053b7855e2 AS build
+FROM rust:1.100.0-slim-trixie@sha256:24516ae4487ab804e3db145c93f7240e58e225587ab9b7c62ea31a218727bf67 AS build
 WORKDIR /src
 # Build dependencies first so this layer stays cached when only our code changes.
 # rust-toolchain.toml is left out on purpose: it would pull in dev-only components (rust-analyzer
