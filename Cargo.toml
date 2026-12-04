@@ -13,7 +13,7 @@ fast_image_resize = { version = "6.2.0", features = ["image"] }
 httpdate = "1.0.3"
 image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "gif", "webp"] }
 libwebp-sys = "0.14"
-metrics = "0.24.6"
+metrics = "0.25.0"
 metrics-exporter-prometheus = { version = "0.18.3", default-features = false }
 object_store = { version = "0.14.2", default-features = false, features = ["aws", "fs"] }
 percent-encoding = "2.3.2"
