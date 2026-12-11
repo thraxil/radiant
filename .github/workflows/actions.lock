@@ -5,7 +5,7 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
-        - 'determinatesystems/determinate-nix-action@v3.24.3'
+        - 'determinatesystems/determinate-nix-action@v3.24.5'
         - 'docker/build-push-action@v7.4.0'
         - 'docker/setup-buildx-action@v4.4.1'
         - 'swatinem/rust-cache@v2.9.3'
@@ -20,9 +20,9 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'determinatesystems/determinate-nix-action@v3.24.3':
-        ref: 'v3.24.3'
-        commit: 'sha1-4b040423529d49b1a19ba918742e0aa9aa95031a'
+    'determinatesystems/determinate-nix-action@v3.24.5':
+        ref: 'v3.24.5'
+        commit: 'sha1-d807decd753207f0fad037e6bef17ded35c92b04'
         owner_id: 80991770
         repo_id: 983748827
         uses:
