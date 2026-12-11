@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: DeterminateSystems/determinate-nix-action@v3.24.3
+      - uses: DeterminateSystems/determinate-nix-action@v3.24.5
       - uses: Swatinem/rust-cache@v2.9.3
       - name: fmt
         run: nix develop --command cargo fmt --check
